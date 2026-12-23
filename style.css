@@ -6,11 +6,11 @@ body{
 .buttons{
   display:flex;
   justify-content:center;
-  gap:10px;
+  gap:30px;
   flex-wrap:wrap;
   border: solid 5px grey;
   padding: 25px;
-  border-radius: 750px;
+  border-radius: 50px;
   background: #FDDBB4;
 }
 
