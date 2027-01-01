@@ -2,49 +2,152 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="soBWypbEBJAcne_gwRtkf1_FicMCdAQmzFScZyLapF0" />
-  <link rel="stylesheet" href="style.css">
+  <title>yikkea collection</title>
+  <base target="_self">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0 auto;
+      padding: 16px;
+      max-width: 800px;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+      background: #3B1F0E;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      padding: 10px;
+      font-size: 30px;
+      background: lightgrey;
+      border: solid 10px #FFF9C4;
+      border-radius: 10px;
+    }
+
+    #search {
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 14px 20px;
+      font-size: 16px;
+      border: solid 3px #CCE8F4;
+      border-radius: 30px;
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      padding: 18px;
+      background: #FDDBB4;
+      border: solid 5px grey;
+      border-radius: 30px;
+    }
+
+    .app {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 95px;
+      padding: 10px;
+      color: black;
+      text-decoration: none;
+      background: #CCE8F4;
+      border: solid 2px black;
+      border-radius: 12px;
+      box-shadow: 0 4px 0 black;
+    }
+
+    .app:active { transform: translateY(3px); box-shadow: 0 1px 0 black; }
+    #empty { grid-column: 1 / -1; }
+
+    footer {
+      margin-top: 20px;
+      padding: 12px 18px;
+      font-weight: bold;
+      background: white;
+      border: solid 6px lightblue;
+      border-radius: 30px;
+      outline: solid 3px black;
+    }
+
+    #download {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 12px 18px;
+      color: white;
+      text-decoration: none;
+      background: #3B1F0E;
+      border-radius: 30px;
+    }
+  </style>
 </head>
 <body>
 
-  <h1>yikkea collection</h1><br><br><br>
-  <div class="buttons">
-  <button onclick="window.open('https://yikkea.github.io/Some_facts/','_self')">some facts</button>
+  <h1>yikkea collection</h1>
 
-  <button onclick="window.open('https://yikkea.github.io/Theme_changing_page/','_self')">change theme for fun</button>
+  <input type="search" id="search" placeholder="🔍 Search pages..." aria-label="Search pages" autocomplete="off">
 
-  <button onclick="window.open('https://yikkea.github.io/A_simple_calculater.github.io/','_self')">open calculater</button>
+  <main class="apps">
+    <!-- To add a page: copy one line below, then change the link and the name -->
+    <a class="app" href="https://yikkea.github.io/Some_facts/">some facts</a>
+    <a class="app" href="https://yikkea.github.io/Theme_changing_page/">change theme for fun</a>
+    <a class="app" href="https://yikkea.github.io/A_simple_calculater.github.io/">open calculator</a>
+    <a class="app" href="https://yikkea.github.io/Create_your_account_in_nothing.github.io/">sign up into nothing</a>
+    <a class="app" href="https://yikkea.github.io/Crazy_runner.github.io/">ghost parkour</a>
+    <a class="app" href="https://yikkea.github.io/The_worst_leaf_in_history-/">the leaf!!</a>
+    <a class="app" href="https://yikkea.github.io/Songmaker/">songmaker</a>
+    <a class="app" href="https://yikkea.github.io/Who-is-hacker-/">who is hacker?</a>
+    <a class="app" href="https://yikkea.github.io/Ghost-parkour-v2/">ghost parkour v2</a>
+    <a class="app" href="https://yikkea.github.io/Fighting-game-/">burst out your anger!</a>
+    <a class="app" href="https://yikkea.github.io/Text-matcher/">match the text (no ads, no login)</a>
+    <a class="app" href="https://yikkea.github.io/File-converter/">convert your files</a>
+    <a class="app" href="https://yikkea.github.io/Pdf-toolkit/">open PDF toolkit</a>
+    <a class="app" href="https://yikkea.github.io/Universel-complaint-desk/">complain about anything</a>
+    <a class="app" href="https://yikkea.github.io/Image-toolkit/">image tools and create image</a>
+    <p id="empty" hidden>No page found. Try another word.</p>
+  </main>
 
-  <button onclick="window.open('https://yikkea.github.io/Create_your_account_in_nothing.github.io/','_self')">sign up into nothing</button>
+  <footer>
+    <p>yikkea is a GitHub account that makes fun pages. This page is a collection of them all.
+    I will never stop creating new pages, so I will update this every 2-3 weeks (I use Claude),
+    so please support me. Thank you!</p>
+    <a id="download" href="./yikkea-collection-4.apk" download>⬇ Download Yikkea Collection APK</a>
+  </footer>
 
-  <button onclick="window.open('https://yikkea.github.io/Crazy_runner.github.io/','_self')">ghost parkour</button>
+  <script>
+    // Search
+    const search = document.getElementById('search');
+    const apps = document.querySelectorAll('.app');
+    const empty = document.getElementById('empty');
 
-    <button onclick="window.open('https://yikkea.github.io/The_worst_leaf_in_history-/','_self')">the leaf!!</button>
+    function filterApps() {
+      const words = search.value.toLowerCase().trim().split(/\s+/);
+      let found = 0;
+      apps.forEach(app => {
+        const text = app.textContent.toLowerCase();
+        const match = words.every(word => text.includes(word));
+        app.hidden = !match;
+        if (match) found++;
+      });
+      empty.hidden = found > 0;
+    }
+    search.addEventListener('input', filterApps);
+    window.addEventListener('pageshow', filterApps);
 
-    <button onclick="window.open('https://yikkea.github.io/Songmaker/','_self')">songmaker</button>
+    // Hide the download link inside the Android app
+    function hideDownloadInApp() {
+      const inApp = window.AndroidAPI || window.HtmlToApkDownloads ||
+                    window.HtmlToApkWebCompat || window.HtmlToApkPullRefresh ||
+                    /; wv\)/.test(navigator.userAgent);
+      if (inApp) document.getElementById('download').hidden = true;
+    }
+    hideDownloadInApp();
+    window.addEventListener('load', () => setTimeout(hideDownloadInApp, 500));
+  </script>
 
-    <button onclick="window.open('https://yikkea.github.io/Who-is-hacker-/','_self')">who is hacker?</button>
-
-    <button onclick="window.open('https://yikkea.github.io/Ghost-parkour-v2/','_self')">ghost parkour v2</button>
-
-    <button onclick="window.open('https://yikkea.github.io/Fighting-game-/','_self')">burst out your anger!</button>
-
-    <button onclick="window.open('https://yikkea.github.io/Text-matcher/','_self')">match the text(no ads,no login)</button>
-    
-    <button onclick="window.open('https://yikkea.github.io/File-converter/','_self')">convert your files</button>
-
-    <button onclick="window.open('https://yikkea.github.io/Pdf-toolkit/','_self')">open pdf toolkit</button>
-    
-    <button onclick="window.open('https://yikkea.github.io/Universel-complaint-desk/','_self')">complaint about anything</button>
-    
-   <button onclick="window.open('https://yikkea.github.io/Image-toolkit/','_self')">image tools and create image</button>
-</div>
-<br><br>
-  <h3>yikkea is a github account that makes fun pages this page is collection of them all and i will never stop creating new pages so i will update this every 2-3 weeks(i use claude), so please support me<br>
-  thank you <br>  <a href="./yikkea-collection-4.apk" download>
-    Download Yikkea collection APK
-  </a></h3>
-   
-        
 </body>
+</html>
